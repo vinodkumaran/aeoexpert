@@ -66,7 +66,8 @@ a { color: inherit; text-decoration: none; }
 .reference-card:hover .reference-card-image img { transform: scale(1.06); opacity: 1; }
 .image-visibility { background: #b6cbbb; }
 .logo-card-image { background: #fbfaf6; }
-.logo-card-image img { object-fit: contain; padding: 16px; filter: none; opacity: 1; }
+.logo-card-image .logo-cycle { position: absolute; inset: 0; width: auto; height: auto; transition: transform .5s ease; }
+.reference-card:hover .logo-card-image .logo-cycle { transform: scale(1.04); }
 .image-growth { background: #d5c8ad; }
 .image-growth img { object-position: 72% center; }
 .reference-card-copy { display: flex; flex-direction: column; justify-content: end; gap: 8px; padding: 20px; }
@@ -109,8 +110,38 @@ h1 em, h2 em { color: #698273; font-style: italic; }
 .orbit-one { transform: rotate(-28deg) scaleX(.75); }
 .orbit-two { width: 560px; height: 560px; border-color: var(--line); transform: rotate(24deg) scaleX(.65); }
 .hero-float-card { position: absolute; z-index: 3; bottom: 40px; left: -5px; display: flex; gap: 12px; align-items: center; padding: 16px; color: var(--ink); background: var(--cream); box-shadow: 0 15px 35px rgba(16,41,35,.11); font-size: 11px; line-height: 1.45; }
-.hero-float-card svg { color: var(--gold); }
-.hero-float-card .hero-float-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 50%; }
+.hero-float-card > svg { color: var(--gold); }
+.hero-float-card .hero-float-logo { width: 32px; height: 32px; flex: 0 0 32px; }
+/* Three marks, one 12s loop. Each fades in over the first 4.167% (~0.5s), holds until
+   33.333%, then fades out by 37.5%. Delays are staggered by a third of the cycle so the
+   crossfade overlaps and the loop never shows an empty frame. */
+.logo-cycle { --cycle: 12s; position: relative; display: block; width: 100%; height: 100%; }
+.logo-cycle__mark { --i: 0; position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; animation-name: logo-cycle; animation-duration: var(--cycle); animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-fill-mode: both; animation-delay: calc(var(--cycle) / 3 * var(--i) - var(--cycle) * 0.2); }
+.logo-cycle__mark:first-child { opacity: 1; }
+.logo-cycle__mark:nth-child(2) { --i: 1; }
+.logo-cycle__mark:nth-child(3) { --i: 2; }
+.logo-cycle__mark svg { display: block; height: 68%; width: auto; max-width: 68%; aspect-ratio: 1; }
+.logo-cycle__mark[data-brand="claude"] svg { height: 80%; max-width: 80%; }
+.hero-float-card .logo-cycle__mark svg { height: 88%; max-width: 88%; }
+@keyframes logo-cycle {
+  0% { opacity: 0; transform: scale(0.94) rotate(-3.5deg); }
+  4.167% { opacity: 1; transform: scale(1) rotate(0deg); }
+  33.333% { opacity: 1; transform: scale(1) rotate(0deg); }
+  37.5% { opacity: 0; transform: scale(1.025) rotate(3.5deg); }
+  100% { opacity: 0; transform: scale(0.94) rotate(-3.5deg); }
+}
+@keyframes logo-cycle-reduced {
+  0% { opacity: 0; }
+  4.167% { opacity: 1; }
+  33.333% { opacity: 1; }
+  37.5% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-cycle { --cycle: 28s; }
+  .logo-cycle__mark { animation-name: logo-cycle-reduced; }
+  .reference-card:hover .logo-card-image .logo-cycle { transform: none; }
+}
 .hero-float-card strong { font-weight: 600; }
 .signal-strip { background: var(--ink); color: var(--cream); }
 .signal-grid { display: grid; grid-template-columns: 1.65fr repeat(3, 1fr) 40px; min-height: 142px; align-items: center; gap: 25px; }
@@ -325,7 +356,6 @@ h2 { font-size: clamp(34px, 5.3vw, 74px); margin-bottom: 0; }
   .reference-card-copy { min-height: 72px; justify-content: center; padding: 12px 14px; }
   .reference-card-copy strong { font-size: 15px; }
   .reference-card-copy small { font-size: 8px; }
-  .logo-card-image img { padding: 10px; }
   .header-phone svg, .header-booking svg { width: 17px; height: 17px; }
   .hire-badge { padding: 6px 12px; font-size: 8px; margin-bottom: 14px; }
   h1 { font-size: 32px; margin-bottom: 14px; }
@@ -342,7 +372,7 @@ h2 { font-size: clamp(34px, 5.3vw, 74px); margin-bottom: 0; }
   .portrait-orbit { width: 220px; height: 220px; }
   .orbit-two { width: 270px; height: 270px; }
   .hero-float-card { padding: 10px; font-size: 9px; bottom: 8px; }
-  .hero-float-card svg { width: 13px; height: 13px; }
+  .hero-float-card > svg { width: 13px; height: 13px; }
   .portrait-caption { padding: 12px; font-size: 8px; }
   .signal-grid { grid-template-columns: 1fr 1fr 1fr; padding: 18px 0; min-height: 96px; }
   .signal-grid p { grid-column: 1 / -1; font-size: 14px; margin-bottom: 6px; }
