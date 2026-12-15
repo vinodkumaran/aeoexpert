@@ -16,6 +16,7 @@ import {
   Target,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import AiLogoCycle from '@/components/ai-logo-cycle';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
 
@@ -90,7 +91,7 @@ export default function Home() {
 
       <section className="reference-cards section-shell" aria-label="Featured capabilities">
         <a className="reference-card" href="#work">
-          <span className="reference-card-image image-visibility logo-card-image"><img src="/images/vinodkumaran_logo.png" alt="Vinod Kumaran logo" /></span>
+          <span className="reference-card-image image-visibility logo-card-image"><AiLogoCycle /></span>
           <span className="reference-card-copy"><strong>AI Visibility</strong><small>Build for what comes next</small></span>
         </a>
         <a className="reference-card" href="#expertise">
@@ -119,7 +120,7 @@ export default function Home() {
             <img src="/images/profile_image.png" alt="Vinod Kumaran — AI Visibility Strategist" />
             <div className="portrait-caption"><span>Based in India</span><span>Working globally</span></div>
           </div>
-          <div className="hero-float-card"><img src="/images/vinodkumaran_logo.png" alt="Vinod Kumaran logo" className="hero-float-logo" /><span>Building the next layer<br /><strong>of digital visibility</strong></span></div>
+          <div className="hero-float-card"><AiLogoCycle className="hero-float-logo" /><span>Building the next layer<br /><strong>of digital visibility</strong></span></div>
         </div>
       </section>
 
